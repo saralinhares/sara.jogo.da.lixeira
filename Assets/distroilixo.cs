@@ -4,11 +4,14 @@ using UnityEngine;
 
 public class distroilixo : MonoBehaviour
 {
+    public lixospawnercontroller lixoSpawnerController;
+
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Lixo"))
         {
             Destroy(collision.gameObject);
+             lixoSpawnerController.AddToPoints(-1);
         }
     }
 

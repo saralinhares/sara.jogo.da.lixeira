@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AddPoints : MonoBehaviour
 {
-   
+       public AudioSource victorySound;
    public lixospawnercontroller lixoSpawnerController;
 
    private void OnCollisionEnter(Collision collision)
@@ -13,6 +13,7 @@ public class AddPoints : MonoBehaviour
         {
             Destroy(collision.gameObject);
             lixoSpawnerController.AddToPoints(1);
+            victorySound.Play();
         }
     }
     
